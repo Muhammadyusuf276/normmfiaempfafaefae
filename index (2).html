@@ -1,0 +1,52 @@
+    <!DOCTYPE html>
+    <html lang="uz">
+    <head>
+        <meta charset="UTF-8">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <style>
+            body { background: #8e949d; font-family: sans-serif; }
+            .modal { 
+                display: none; position: fixed; inset: 0; background: #0006; 
+                align-items: center; justify-content: center; 
+            }
+            .modal.active { display: flex; }
+            .modal_content { background: #fff; padding: 20px; border-radius: 8px; width: 450px; position: relative; }
+            .close_btn { position: absolute; right: 15px; top: 10px; cursor: pointer; }
+            canvas { max-width: 100%; }
+        </style>
+    </head>
+    <body>
+
+        <button onclick="t(1)">Open Chart</button>
+
+        <div class="modal" id="m" onclick="e.target==this && t(0)">
+            <div class="modal_content">
+                <span class="close_btn" onclick="t(0)">X</span>
+                <h3 style="text-align:center">Sales Chart</h3>
+                <canvas id="c"></canvas>
+                <center><button onclick="t(0)">Close</button></center>
+            </div>
+        </div>
+
+        <script>
+            let ch;
+            const t = (s) => {
+                m.classList.toggle('active', s);
+                if (s) {
+                    if (ch) ch.destroy();
+                    ch = new Chart(c, {
+                        type: 'bar',
+                        data: {
+                            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May'],
+                            datasets: [{
+                                label: 'Sales',
+                                data: [7.5, 11, 14, 11.5, 9],
+                                backgroundColor: ['#f03', '#36c', '#0c3', '#f93', '#90c']
+                            }]
+                        }
+                    });
+                }
+            }
+        </script>
+    </body>
+    </html>
